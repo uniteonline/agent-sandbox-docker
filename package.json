@@ -1,0 +1,33 @@
+{
+  "name": "agent-sandbox-docker",
+  "version": "1.0.0",
+  "description": "Hardened non-root Docker sandbox launcher for AI coding agents (Claude Code, Codex CLI, DeepSeek Harness, OpenCode): blocks host filesystem rm -rf, hides ~/.ssh & .env, puts Codex logs on tmpfs, and passes only scoped API env vars.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "agent-sandbox": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node ./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "keywords": [
+    "docker",
+    "sandbox",
+    "claude-code",
+    "codex-cli",
+    "deepseek-harness",
+    "opencode",
+    "security",
+    "ai-agent",
+    "modelseed"
+  ],
+  "homepage": "https://modelseed.dev/trust/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uniteonline/agent-sandbox-docker.git"
+  }
+}

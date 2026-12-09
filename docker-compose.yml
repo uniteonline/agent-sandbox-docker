@@ -1,0 +1,31 @@
+services:
+  agent-sandbox:
+    build: .
+    image: modelseed/agent-sandbox:latest
+    stdin_open: true
+    tty: true
+    read_only: true
+    user: "1001:1001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 4g
+    cpus: 2.0
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m
+      - /home/agent/.codex:rw,nosuid,size=256m
+      - /home/agent/.claude:rw,nosuid,size=128m
+      - /home/agent/.cache:rw,nosuid,size=256m
+    volumes:
+      - "${PROJECT_DIR:-./example-workspace}:/workspace:rw"
+    environment:
+      - ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-https://api.modelseed.dev}
+      - ANTHROPIC_AUTH_TOKEN=${ANTHROPIC_AUTH_TOKEN:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-deepseek-v4-1-flash}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.modelseed.dev/v1}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+      - DISABLE_TELEMETRY=1
+    working_dir: /workspace
